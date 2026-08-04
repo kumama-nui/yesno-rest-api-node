@@ -1,56 +1,73 @@
 <!doctype html>
 <html lang="ja">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="YesNo REST APIを使って質問にランダム回答するNode.jsアプリ">
-    <title>YES / NO DECISION</title>
-    <link rel="stylesheet" href="/styles.css">
-    <script src="/app.js" defer></script>
-  </head>
-  <body>
-    <main class="page-shell">
-      <section class="hero" aria-labelledby="page-title">
-        <div class="eyebrow"><span></span> REST API EXPERIMENT</div>
-        <h1 id="page-title">YES <em>/</em> NO<br>DECISION</h1>
-        <p class="lead">迷った質問を入力して、APIに答えを聞いてみよう。</p>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yes / No API</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
 
-        <form id="question-form" class="question-form">
-          <label for="question">あなたの質問</label>
-          <div class="input-row">
-            <input id="question" name="question" type="text" maxlength="80" placeholder="例：今日は散歩に行くべき？" autocomplete="off" required>
-            <button id="ask-button" type="submit">
-              <span>答えを聞く</span>
-              <span aria-hidden="true">→</span>
-            </button>
-          </div>
-        </form>
+    input {
+      width: 70%;
+      padding: 8px;
+    }
 
-        <div id="status" class="status" role="status" aria-live="polite">質問を入力してボタンを押してください。</div>
-      </section>
+    button {
+      padding: 8px 16px;
+    }
 
-      <section class="result-panel" aria-label="APIの回答">
-        <div class="panel-topline">
-          <span>API RESPONSE</span>
-          <span id="response-state" class="response-state">READY</span>
-        </div>
-        <div class="visual-wrap">
-          <img id="answer-image" alt="YesNo APIが返した回答画像" hidden>
-          <div id="placeholder" class="placeholder" aria-hidden="true">
-            <span>?</span>
-          </div>
-          <div class="scanline"></div>
-        </div>
-        <div class="answer-row">
-          <span class="answer-label">ANSWER</span>
-          <strong id="answer-text">—</strong>
-        </div>
-      </section>
+    #result {
+      margin-top: 30px;
+    }
 
-      <footer>
-        <span>Powered by <a href="https://yesno.wtf/api" target="_blank" rel="noreferrer">yesno.wtf/api</a></span>
-        <span>Node.js REST API App</span>
-      </footer>
-    </main>
-  </body>
+    img {
+      max-width: 400px;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <h1>Yes / No API</h1>
+  <p>質問を入力して、APIに答えてもらいます。</p>
+
+  <input id="question" placeholder="質問を入力">
+  <button onclick="ask()">質問する</button>
+
+  <div id="result"></div>
+
+  <script>
+    async function ask() {
+      const question = document.getElementById("question").value;
+      const result = document.getElementById("result");
+
+      if (question === "") {
+        result.textContent = "質問を入力してください";
+        return;
+      }
+
+      result.textContent = "読み込み中...";
+
+      try {
+        const response = await fetch("/api");
+        const data = await response.json();
+
+        const answer = document.createElement("h2");
+        const image = document.createElement("img");
+        answer.textContent = `答え：${data.answer}`;
+        image.src = data.image;
+        image.alt = "APIの回答画像";
+
+        result.innerHTML = "";
+        result.append(answer, image);
+      } catch (err) {
+        result.textContent = "エラーが発生しました";
+      }
+    }
+  </script>
+</body>
 </html>

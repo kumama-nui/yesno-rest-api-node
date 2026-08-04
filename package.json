@@ -2,12 +2,10 @@
   "name": "yesno-rest-api-node",
   "version": "1.0.0",
   "private": true,
-  "description": "YesNo REST APIを利用したNode.js Webアプリ",
+  "description": "YesNo APIを使ったNode.jsアプリ",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js",
-    "check": "node --check server.js && node --check public/app.js",
-    "test": "node --test"
+    "start": "node server.js"
   },
   "engines": {
     "node": ">=18"
