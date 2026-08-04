@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="YesNo REST APIを使って質問にランダム回答するNode.jsアプリ">
+    <title>YES / NO DECISION</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="hero" aria-labelledby="page-title">
+        <div class="eyebrow"><span></span> REST API EXPERIMENT</div>
+        <h1 id="page-title">YES <em>/</em> NO<br>DECISION</h1>
+        <p class="lead">迷った質問を入力して、APIに答えを聞いてみよう。</p>
+
+        <form id="question-form" class="question-form">
+          <label for="question">あなたの質問</label>
+          <div class="input-row">
+            <input id="question" name="question" type="text" maxlength="80" placeholder="例：今日は散歩に行くべき？" autocomplete="off" required>
+            <button id="ask-button" type="submit">
+              <span>答えを聞く</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </form>
+
+        <div id="status" class="status" role="status" aria-live="polite">質問を入力してボタンを押してください。</div>
+      </section>
+
+      <section class="result-panel" aria-label="APIの回答">
+        <div class="panel-topline">
+          <span>API RESPONSE</span>
+          <span id="response-state" class="response-state">READY</span>
+        </div>
+        <div class="visual-wrap">
+          <img id="answer-image" alt="YesNo APIが返した回答画像" hidden>
+          <div id="placeholder" class="placeholder" aria-hidden="true">
+            <span>?</span>
+          </div>
+          <div class="scanline"></div>
+        </div>
+        <div class="answer-row">
+          <span class="answer-label">ANSWER</span>
+          <strong id="answer-text">—</strong>
+        </div>
+      </section>
+
+      <footer>
+        <span>Powered by <a href="https://yesno.wtf/api" target="_blank" rel="noreferrer">yesno.wtf/api</a></span>
+        <span>Node.js REST API App</span>
+      </footer>
+    </main>
+  </body>
+</html>
